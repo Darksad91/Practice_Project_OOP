@@ -1,0 +1,87 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+abstract class TaiLieu {
+  - maTaiLieu: String
+  - tenTaiLieu: String
+  - namXuatBan: int
+  - dangMuon: boolean
+  - hanTra: LocalDate
+  + muon(ngayMuon: LocalDate): void
+  + tra(): void
+  + giaHan(soNgay: int): void
+}
+
+interface MuonDuoc {
+  + muon(ngayMuon: LocalDate): void
+  + tra(): void
+  + giaHan(soNgay: int): void
+}
+
+class Sach {
+  - tacGia: String
+  + soNgayMuonMacDinh(): int
+}
+
+class TapChi {
+  - soPhatHanh: int
+  + soNgayMuonMacDinh(): int
+}
+
+class DocGia {
+  - maDocGia: String
+  - hoTen: String
+  - thuVien: ThuVien
+}
+
+class ThuVien {
+  - taiLieus: ArrayList<TaiLieu>
+  - docGias: ArrayList<DocGia>
+  - phieuMuons: ArrayList<PhieuMuon>
+  + themTaiLieu(taiLieu: TaiLieu): void
+  + themDocGia(docGia: DocGia): void
+  + muonTaiLieu(maTaiLieu: String, maDocGia: String, ngayMuon: LocalDate): PhieuMuon
+  + traTaiLieu(maTaiLieu: String): void
+  + giaHanTaiLieu(maTaiLieu: String, soNgay: int): void
+}
+
+class PhieuMuon {
+  - dangHoatDong: boolean
+}
+
+class HoaDon {
+  - ngayMuon: LocalDate
+  - hanTra: LocalDate
+}
+
+class FileLibraryStore {
+  + save(thuVien: ThuVien): void
+  + load(): ThuVien
+}
+
+class BorrowRequest
+class SharedBookInventory {
+  - soSachConLai: int
+  + muonSach(): boolean
+}
+class ConcurrentBorrowSimulator
+class LibraryApp
+
+TaiLieu <|-- Sach
+TaiLieu <|-- TapChi
+Sach ..|> MuonDuoc
+TapChi ..|> MuonDuoc
+ThuVien o-- "0..*" TaiLieu
+ThuVien o-- "0..*" DocGia
+DocGia --> "1" ThuVien : đăng ký tại
+ThuVien o-- "0..*" PhieuMuon
+PhieuMuon *-- "1" HoaDon
+PhieuMuon --> "1" TaiLieu
+PhieuMuon --> "1" DocGia
+FileLibraryStore ..> ThuVien
+BorrowRequest ..> SharedBookInventory
+ConcurrentBorrowSimulator ..> BorrowRequest
+LibraryApp ..> ThuVien
+LibraryApp ..> FileLibraryStore
+LibraryApp ..> ConcurrentBorrowSimulator
+@enduml
